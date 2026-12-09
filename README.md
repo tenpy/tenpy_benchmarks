@@ -48,3 +48,9 @@ We provide the resulting log files with the timings in the repo. To re-run this 
 ## Plotting and analyzing results
 See the [jupyter](https://jupyter.org) notebooks in the `plots/` folder.
 
+
+## Benchmarks of tenpy v2
+
+The folder [`benchmark_tenpy_v2/`](benchmark_tenpy_v2/) contains the benchmark harness, benchmark definitions, adapters, environment tooling and report scripts used to
+compare tenpy v1.1.1 with tenpy v2 (`v2_main` + [lasyten](https://github.com/tenpy/lasyten)) on finite DMRG (no symmetry and U(1), single core and thread scaling).
+It is independent of the v1-era benchmarks above; see [`benchmark_tenpy_v2/README.md`](benchmark_tenpy_v2/README.md). Measurement results and plots are not part of the repository.
