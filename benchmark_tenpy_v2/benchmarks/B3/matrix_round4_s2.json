@@ -1,0 +1,250 @@
+{
+ "note": "Run matrix of B6.r4U1T (stage 2, thread scaling, S = 1/2, N in {1,4,8,16}; N = 1 repeated inside stage 2). Per round four N blocks, N order R1: 1,4,8,16 / R2: 16,8,4,1 / R3: 4,16,1,8; inside a block the three arms in a Latin-square order that cycles with (round + position of N), so every arm takes every position once per N over the 3 rounds. Final timeouts per arm (S = 1/2, worst N) from Phase D (r4-12).",
+ "preflight": [
+  {
+   "arm": "g1",
+   "code": "v1u",
+   "S": 0.5,
+   "N": 1,
+   "profile": "g1",
+   "L": 10,
+   "D": 32,
+   "n_sweeps": 30,
+   "timeout_s": 600
+  },
+  {
+   "arm": "g1",
+   "code": "v2a",
+   "S": 0.5,
+   "N": 1,
+   "profile": "g1",
+   "L": 10,
+   "D": 32,
+   "n_sweeps": 30,
+   "timeout_s": 600
+  },
+  {
+   "arm": "g1",
+   "code": "v2f",
+   "S": 0.5,
+   "N": 1,
+   "profile": "g1",
+   "L": 10,
+   "D": 32,
+   "n_sweeps": 30,
+   "timeout_s": 900
+  }
+ ],
+ "common_timeout_s": {
+  "v1u": {
+   "0.5": 1800
+  },
+  "v2a": {
+   "0.5": 3600
+  },
+  "v2f": {
+   "0.5": 5400
+  }
+ },
+ "extra": [],
+ "reruns": {
+  "max_sets": 2
+ },
+ "dry": {
+  "rounds": 1,
+  "timeout_s": 300,
+  "profile": "dry",
+  "rerun_force_pairs": 1
+ },
+ "stage": "s2",
+ "schema": "b3-matrix/1",
+ "rounds": [
+  [
+   [
+    "v1u",
+    0.5,
+    1
+   ],
+   [
+    "v2a",
+    0.5,
+    1
+   ],
+   [
+    "v2f",
+    0.5,
+    1
+   ],
+   [
+    "v2a",
+    0.5,
+    4
+   ],
+   [
+    "v2f",
+    0.5,
+    4
+   ],
+   [
+    "v1u",
+    0.5,
+    4
+   ],
+   [
+    "v2f",
+    0.5,
+    8
+   ],
+   [
+    "v1u",
+    0.5,
+    8
+   ],
+   [
+    "v2a",
+    0.5,
+    8
+   ],
+   [
+    "v1u",
+    0.5,
+    16
+   ],
+   [
+    "v2a",
+    0.5,
+    16
+   ],
+   [
+    "v2f",
+    0.5,
+    16
+   ]
+  ],
+  [
+   [
+    "v2a",
+    0.5,
+    16
+   ],
+   [
+    "v2f",
+    0.5,
+    16
+   ],
+   [
+    "v1u",
+    0.5,
+    16
+   ],
+   [
+    "v1u",
+    0.5,
+    8
+   ],
+   [
+    "v2a",
+    0.5,
+    8
+   ],
+   [
+    "v2f",
+    0.5,
+    8
+   ],
+   [
+    "v2f",
+    0.5,
+    4
+   ],
+   [
+    "v1u",
+    0.5,
+    4
+   ],
+   [
+    "v2a",
+    0.5,
+    4
+   ],
+   [
+    "v2a",
+    0.5,
+    1
+   ],
+   [
+    "v2f",
+    0.5,
+    1
+   ],
+   [
+    "v1u",
+    0.5,
+    1
+   ]
+  ],
+  [
+   [
+    "v1u",
+    0.5,
+    4
+   ],
+   [
+    "v2a",
+    0.5,
+    4
+   ],
+   [
+    "v2f",
+    0.5,
+    4
+   ],
+   [
+    "v2f",
+    0.5,
+    16
+   ],
+   [
+    "v1u",
+    0.5,
+    16
+   ],
+   [
+    "v2a",
+    0.5,
+    16
+   ],
+   [
+    "v2f",
+    0.5,
+    1
+   ],
+   [
+    "v1u",
+    0.5,
+    1
+   ],
+   [
+    "v2a",
+    0.5,
+    1
+   ],
+   [
+    "v2a",
+    0.5,
+    8
+   ],
+   [
+    "v2f",
+    0.5,
+    8
+   ],
+   [
+    "v1u",
+    0.5,
+    8
+   ]
+  ]
+ ],
+ "ladder": "stage2"
+}

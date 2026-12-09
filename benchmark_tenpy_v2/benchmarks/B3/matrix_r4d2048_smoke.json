@@ -1,0 +1,62 @@
+{
+ "schema": "b3-matrix/1",
+ "note": "Smoke of B3.r4U1.D2048 (daytime, N = 1, n = 1, no G1, no reruns): v2a S=1/2, v2f S=1/2, v2a S=1, ladder 16..2048. Go rule (plan 4): every run reaches 2048 without skipped_mem_predict; run wall <= 1.5 x upper projection (per-code projections from the local plan); VmHWM <= 2 x central. Not for the analysis of night 1.",
+ "preflight": [],
+ "common_timeout_s": {
+  "v1u": {
+   "0.5": 1800,
+   "1.0": 5400
+  },
+  "v2a": {
+   "0.5": 2400,
+   "1.0": 5400
+  },
+  "v2f": {
+   "0.5": 4500
+  }
+ },
+ "extra": [],
+ "reruns": {
+  "max_sets": 0
+ },
+ "dry": {
+  "rounds": 1,
+  "timeout_s": 300,
+  "profile": "dry",
+  "rerun_force_pairs": 1
+ },
+ "stage": "smx",
+ "ladder": "common",
+ "ladder_by_code": {
+  "v1u": {
+   "0.5": "16,32,64,128,256,512,1024,2048",
+   "1.0": "16,32,64,128,256,512,1024,2048"
+  },
+  "v2a": {
+   "0.5": "16,32,64,128,256,512,1024,2048",
+   "1.0": "16,32,64,128,256,512,1024,2048"
+  },
+  "v2f": {
+   "0.5": "16,32,64,128,256,512,1024,2048"
+  }
+ },
+ "rounds": [
+  [
+   [
+    "v2a",
+    0.5,
+    1
+   ],
+   [
+    "v2f",
+    0.5,
+    1
+   ],
+   [
+    "v2a",
+    1.0,
+    1
+   ]
+  ]
+ ]
+}

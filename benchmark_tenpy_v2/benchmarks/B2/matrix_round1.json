@@ -1,0 +1,22 @@
+{
+ "schema": "b2nosym-matrix/1",
+ "note": "Run matrix of B2 round 1 (option A, v2 as shipped). Order and timeouts: EXEC_PLAN_round1_optionA.md section 8. Executed strictly sequentially by harness/campaign.py.",
+ "preflight": [
+  {"arm": "g1", "code": "v1", "S": 0.5, "profile": "g1", "L": 10, "D": 32, "n_sweeps": 30, "timeout_s": 600},
+  {"arm": "g1", "code": "v2", "S": 0.5, "profile": "g1", "L": 10, "D": 32, "n_sweeps": 30, "timeout_s": 600},
+  {"arm": "g1", "code": "v1", "S": 1.0, "profile": "g1", "L": 6, "D": 27, "n_sweeps": 30, "timeout_s": 600},
+  {"arm": "g1", "code": "v2", "S": 1.0, "profile": "g1", "L": 6, "D": 27, "n_sweeps": 30, "timeout_s": 600}
+ ],
+ "rounds": [
+  [["v1", 0.5], ["v2", 0.5], ["v2", 1.0], ["v1", 1.0]],
+  [["v2", 1.0], ["v1", 1.0], ["v1", 0.5], ["v2", 0.5]],
+  [["v2", 0.5], ["v1", 0.5], ["v1", 1.0], ["v2", 1.0]]
+ ],
+ "common_timeout_s": {"v1": {"0.5": 900, "1.0": 900}, "v2": {"0.5": 5400, "1.0": 2700}},
+ "extra": [
+  {"arm": "v1ext", "code": "v1", "S": 0.5, "ladder": "v1ext", "timeout_s": 5400},
+  {"arm": "v1ext", "code": "v1", "S": 1.0, "ladder": "v1ext", "timeout_s": 3600}
+ ],
+ "reruns": {"max_total": 2, "arm": "common", "trigger_flag_prefix": "noisy"},
+ "dry": {"rounds": 1, "timeout_s": 180, "profile": "dry"}
+}

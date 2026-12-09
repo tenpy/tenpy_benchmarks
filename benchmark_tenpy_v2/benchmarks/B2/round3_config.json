@@ -1,0 +1,103 @@
+{
+ "schema": "b2nosym-config/1",
+ "note": "Code locations, envs and process environment of round 3 (B2.r3Mirror: tenpy v1 vs v2m vs v2mm). Same pin, envs, process env, CPUs and memory limits as round2_config.json; values must match pins/PIN-20261201-1.md; campaign.py checks the git SHAs against the pin before the first run.",
+ "pin_id": "PIN-20261201-1",
+ "pin_file": "pins/PIN-20261201-1.md",
+ "plan": "B2.v2 + EXEC_PLAN_round1_optionA + EXEC_PLAN_round2_v2matched + EXEC_PLAN_round3_mirror (B2.r3Mirror)",
+ "guide": "GUIDE.v1",
+ "tier": "dev",
+ "codes": {
+  "v1": {
+   "python": "${BENCH_ENV_V1}/bin/python",
+   "env_id": "ENV-20261201-2",
+   "lock": "env/locks/ENV-20261201-2.linux-64.explicit.txt",
+   "v2path": []
+  },
+  "v2m": {
+   "python": "${BENCH_ENV_V2}/bin/python",
+   "env_id": "ENV-20261201-1",
+   "lock": "env/locks/ENV-20261201-1.linux-64.explicit.txt",
+   "v2path": [
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/site",
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab"
+   ],
+   "git_checks": {
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab": "ff9e6c998fab48ffccca5faacd3429d9eb833eaa",
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/src": "022e8da3c213bf541683447450a4e944fb69dde4"
+   },
+   "arm": "v2-matched",
+   "v2_adaptations": [
+    "F1:explicit_order_v1",
+    "F2:float64_mpo"
+   ],
+   "order_arg": "theta @ Lp, theta @ W0, theta @ W1, theta @ Rp"
+  },
+  "v2mm": {
+   "python": "${BENCH_ENV_V2}/bin/python",
+   "env_id": "ENV-20261201-1",
+   "lock": "env/locks/ENV-20261201-1.linux-64.explicit.txt",
+   "v2path": [
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/site",
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab"
+   ],
+   "git_checks": {
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab": "ff9e6c998fab48ffccca5faacd3429d9eb833eaa",
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/src": "022e8da3c213bf541683447450a4e944fb69dde4"
+   },
+   "arm": "v2-matched-mirror",
+   "v2_adaptations": [
+    "F1:explicit_order_v1",
+    "F2:float64_mpo",
+    "M1:mirror_order"
+   ],
+   "order_arg": "theta @ Rp, theta @ W1, theta @ W0, theta @ Lp"
+  }
+ },
+ "lasyten_config": "env/v2/lasytenconfig.yaml",
+ "process_env": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_DYNAMIC": "FALSE",
+  "NUMBA_NUM_THREADS": "1",
+  "TENPY_OPTIMIZE": "1",
+  "PYTHONHASHSEED": "0",
+  "PYTHONNOUSERSITE": "1",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "LANG": "C.UTF-8",
+  "PATH": "/usr/bin:/bin"
+ },
+ "bench_cpu": 3,
+ "sibling_cpu": 11,
+ "harness_cpu": 0,
+ "workdir": "${BENCH_SCRATCH}/b2nosym-r3",
+ "results_root": "${BENCH_WORK}/b2r3/results/dev",
+ "mem_kill_gib": 20.0,
+ "mem_floor_gib": 3.0,
+ "driver_mem_limit_gib": 18.0,
+ "workdir_dry": "${BENCH_SCRATCH}/b2nosym-r3-dry",
+ "marker_file": "${BENCH_WORK}/b2r3/MEASUREMENT_ACTIVE",
+ "campaign_tag": "b2r3Mirror",
+ "template": "campaigns/TEMPLATE_round3_mirror.md",
+ "deviations": "campaigns/DEVIATIONS_round3_mirror.md",
+ "acceptance": {
+  "preemption_per_s": 20.0,
+  "note": "round-1 baseline (internal review, not published): involuntary context switches on the benchmark CPU were rare in round 1 and the round-1 threshold of 1/s fired on every run, with negligible time cost. Rounds 2 and later flag only > 20/s. The measured rate is recorded in every result.json (machine.preemption_per_s)."
+ },
+ "rerun_policy": {
+  "mode": "spread_sets",
+  "max_sets": 2,
+  "spread_rel": 0.1,
+  "hard_flags": [
+   "noisy:sibling_busy",
+   "noisy:foreign_busy",
+   "gate_warn"
+  ],
+  "note": "after the 3 rounds: per S the largest between-process spread (max-min)/median over the plateau levels of the common runs (per code), or any run with a hard flag; the SET of all three codes (adjacent, reversed order of the last round) of at most 2 S values is rerun once (round 99) and gets its own G2/EQ gates. The decision (largest spread per S and where, flagged runs, threshold, what was selected) is ALWAYS logged to campaign.log and CAMPAIGN.md, also when nothing is rerun (internal review). noisy:swap_activity / throttle / preemption never trigger a rerun."
+ },
+ "retry_failed": 1,
+ "disk": {
+  "results_free_min_gib": 5.0,
+  "results_path": "${BENCH_WORK}/b2r3"
+ }
+}

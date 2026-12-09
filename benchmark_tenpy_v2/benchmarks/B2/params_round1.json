@@ -1,0 +1,26 @@
+{
+ "schema": "b2nosym-params/1",
+ "plan": "B2.v2 + EXEC_PLAN_round1_optionA (B2.r1A)",
+ "note": "Single source of truth for problem, engine options and sweep schedule of round 1 (option A: v2 as shipped). Copied verbatim into every result.json. Do not edit for a campaign; a change is a new file + new campaign.",
+ "model": {"L": 40, "S_values": [0.5, 1.0],
+           "couplings": {"Jx": 1.0, "Jy": 1.0, "Jz": 1.0, "hx": 0.0, "hy": 0.0, "hz": 0.0, "D": 0.0, "E": 0.0, "muJ": 0.0},
+           "bc_MPS": "finite", "initial_state": "neel"},
+ "engine": {"mixer": false, "combine": false, "diag_method": "lanczos",
+            "lanczos_params": {"N_min": 3, "N_max": 3, "N_cache": 3, "E_tol": 1e-30, "P_tol": 1e-30, "reortho": false},
+            "trunc_params": {"chi_min": null, "degeneracy_tol": null, "svd_min": 1e-300, "trunc_cut": 0.0},
+            "chi_list_reactivates_mixer": false, "N_sweeps_check": 1},
+ "schedule": {"n_warm_first": 3, "n_warm": 1, "n_meas": 3,
+              "comment": "level 1 = 3 warm (ramp from the Neel product state) + 3 measured sweeps; every later level 1 warm + 3 measured; chi_list keys are the cumulative sweep index where a level starts"},
+ "ladders": {
+   "common":  {"0.5": [16, 32, 64], "1.0": [16, 32]},
+   "v1ext":   {"0.5": [16, 32, 64, 128, 256, 512, 1024], "1.0": [16, 32, 64, 128, 256, 512]}
+ },
+ "warmup_miniature": {"L": 10, "chi_list": {"0": 8, "2": 16}, "n_sweeps": 4},
+ "components": {"matvec_reps": 5, "center_i0": "L//2-1", "schmidt_bonds": [10, 20, 30]},
+ "g1": {"cases": [{"S": 0.5, "L": 10, "D": 32}, {"S": 1.0, "L": 6, "D": 27}], "n_sweeps": 30,
+        "tol_v1_v2_rel": 1e-12, "tol_ed_abs": 1e-9},
+ "g2": {"E_soft_rel": 1e-11, "E_hard_rel": 1e-8, "matvec_soft_rel": 0.01},
+ "g4": {"Sz_tot_abs": 1e-8},
+ "dry": {"L": 10, "ladders": {"0.5": [8, 16], "1.0": [8, 16]}, "warmup_miniature": {"L": 6, "chi_list": {"0": 4}, "n_sweeps": 2},
+         "schedule": {"n_warm_first": 2, "n_warm": 1, "n_meas": 2}, "components": {"matvec_reps": 2, "schmidt_bonds": [3, 5, 7]}}
+}

@@ -1,0 +1,332 @@
+{
+ "schema": "b3-config/1",
+ "note": "Code locations, envs, process environment, CPU sets per thread count and paths of round 4 (U(1): v1u, v2a, v2f). Same pin, envs, memory limits and acceptance as round3_config.json; values must match pins/PIN-20261201-1.md; campaign.py checks the git SHAs against the pin before the first run. Stage-specific keys (plan, campaign_tag, template, deviations, run_prefix, benchmark) are in `stages` and overlay the top level (selected by matrix['stage']).",
+ "pin_id": "PIN-20261201-1",
+ "pin_file": "pins/PIN-20261201-1.md",
+ "plan": "B3.r4U1 / B6.r4U1T (BENCH_PLAN_round4_U1; execution addendum to B2.v2 and the round 1-3 exec plans)",
+ "guide": "GUIDE.v1",
+ "tier": "dev",
+ "benchmark": "B3",
+ "bench_dir": "benchmarks/B3",
+ "run_prefix": "R-B3",
+ "stages": {
+  "s1": {
+   "plan": "B3.r4U1",
+   "benchmark": "B3",
+   "run_prefix": "R-B3",
+   "campaign_tag": "b3r4U1",
+   "template": "campaigns/TEMPLATE_round4_s1.md",
+   "deviations": "campaigns/DEVIATIONS_round4_U1.md"
+  },
+  "pd": {
+   "plan": "B3.r4U1+B6.r4U1T Phase D",
+   "benchmark": "B3",
+   "run_prefix": "R-B3",
+   "campaign_tag": "b3r4U1",
+   "template": "campaigns/TEMPLATE_round4_phaseD.md",
+   "deviations": "campaigns/DEVIATIONS_round4_U1.md"
+  },
+  "s2": {
+   "plan": "B6.r4U1T",
+   "benchmark": "B6",
+   "run_prefix": "R-B6",
+   "campaign_tag": "b6r4U1T",
+   "template": "campaigns/TEMPLATE_round4_s2.md",
+   "deviations": "campaigns/DEVIATIONS_round4_U1.md"
+  },
+  "s1x": {
+   "plan": "B3.r4U1.D2048",
+   "benchmark": "B3",
+   "run_prefix": "R-B3",
+   "campaign_tag": "b3r4U1D2048",
+   "template": "campaigns/TEMPLATE_round4_D2048_s1.md",
+   "deviations": "campaigns/DEVIATIONS_round4_D2048.md"
+  },
+  "smx": {
+   "plan": "B3.r4U1.D2048 (smoke)",
+   "benchmark": "B3",
+   "run_prefix": "R-B3",
+   "campaign_tag": "b3r4U1D2048",
+   "template": "campaigns/TEMPLATE_round4_D2048_s1.md",
+   "deviations": "campaigns/DEVIATIONS_round4_D2048.md"
+  },
+  "s2x": {
+   "plan": "B6.r4U1T.D2048",
+   "benchmark": "B6",
+   "run_prefix": "R-B6",
+   "campaign_tag": "b6r4U1TD2048",
+   "template": "campaigns/TEMPLATE_round4_D2048_s2.md",
+   "deviations": "campaigns/DEVIATIONS_round4_D2048.md"
+  }
+ },
+ "codes": {
+  "v1u": {
+   "python": "${BENCH_ENV_V1}/bin/python",
+   "env_id": "ENV-20261201-2",
+   "lock": "env/locks/ENV-20261201-2.linux-64.explicit.txt",
+   "v2path": [],
+   "arm": "v1-u1",
+   "conserve": "Sz",
+   "adapter": "adapter_v1u"
+  },
+  "v2a": {
+   "python": "${BENCH_ENV_V2}/bin/python",
+   "env_id": "ENV-20261201-1",
+   "lock": "env/locks/ENV-20261201-1.linux-64.explicit.txt",
+   "v2path": [
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/site",
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab"
+   ],
+   "git_checks": {
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab": "ff9e6c998fab48ffccca5faacd3429d9eb833eaa",
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/src": "022e8da3c213bf541683447450a4e944fb69dde4"
+   },
+   "arm": "v2-matched-abelian",
+   "v2_adaptations": [
+    "F1:explicit_order_v1",
+    "F2:float64_mpo"
+   ],
+   "order_arg": "theta @ Lp, theta @ W0, theta @ W1, theta @ Rp",
+   "symmetry_backend": "abelian",
+   "conserve": "Sz",
+   "adapter": "adapter_v2u"
+  },
+  "v2f": {
+   "python": "${BENCH_ENV_V2}/bin/python",
+   "env_id": "ENV-20261201-1",
+   "lock": "env/locks/ENV-20261201-1.linux-64.explicit.txt",
+   "v2path": [
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/site",
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab"
+   ],
+   "git_checks": {
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab": "ff9e6c998fab48ffccca5faacd3429d9eb833eaa",
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/src": "022e8da3c213bf541683447450a4e944fb69dde4"
+   },
+   "arm": "v2-matched-fusion-tree",
+   "v2_adaptations": [
+    "F1:explicit_order_v1",
+    "F2:float64_mpo"
+   ],
+   "order_arg": "theta @ Lp, theta @ W0, theta @ W1, theta @ Rp",
+   "symmetry_backend": "fusion_tree",
+   "conserve": "Sz",
+   "adapter": "adapter_v2u"
+  }
+ },
+ "arm_order": [
+  "v1u",
+  "v2a",
+  "v2f"
+ ],
+ "base_arm": "v1u",
+ "eq_pair": [
+  "v2a",
+  "v2f"
+ ],
+ "lasyten_config": "env/v2/lasytenconfig.yaml",
+ "process_env": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_DYNAMIC": "FALSE",
+  "NUMBA_NUM_THREADS": "1",
+  "TENPY_OPTIMIZE": "1",
+  "PYTHONHASHSEED": "0",
+  "PYTHONNOUSERSITE": "1",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "LANG": "C.UTF-8",
+  "PATH": "/usr/bin:/bin"
+ },
+ "thread_env_vars": [
+  "OMP_NUM_THREADS",
+  "MKL_NUM_THREADS",
+  "OPENBLAS_NUM_THREADS",
+  "NUMBA_NUM_THREADS"
+ ],
+ "mkl_threading_layer": null,
+ "thread_note": "the four thread variables are set to N per run (MKL_DYNAMIC=FALSE stays); OMP_PROC_BIND / KMP_AFFINITY / KMP_BLOCKTIME are NOT set (decision 9: what a user gets); `mkl_threading_layer` (null = unset) is set to one common value for all arms only if Phase D shows v1u and v2 differ (deviation r4-9)",
+ "thread_sets": {
+  "1": {
+   "cpus": [
+    3
+   ],
+   "harness_cpu": 0,
+   "sibling_cpus": [
+    11
+   ],
+   "check_siblings": true,
+   "shield": "on",
+   "shield_keep_free": [
+    3,
+    11
+   ],
+   "note": "= stage 1 / rounds 2-3"
+  },
+  "4": {
+   "cpus": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "harness_cpu": 0,
+   "sibling_cpus": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "check_siblings": true,
+   "shield": "on",
+   "shield_keep_free": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "4 physical cores, their siblings kept free; owner's processes -> {0,5-8,13-15}"
+  },
+  "8": {
+   "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "harness_cpu": 8,
+   "sibling_cpus": [],
+   "check_siblings": false,
+   "shield": "on",
+   "shield_keep_free": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "all physical cores; owner's processes can only go to the SMT siblings {8-15} (unavoidable)"
+  },
+  "16": {
+   "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "harness_cpu": 8,
+   "sibling_cpus": [],
+   "check_siblings": false,
+   "shield": "off",
+   "shield_keep_free": [],
+   "note": "every logical CPU (SMT on every core); shield off, nowhere to move to; campaign/sampler share CPU 8"
+  }
+ },
+ "dry_thread_sets": {
+  "note": "dry runs only: never a benchmark CPU of the real sets; N = 8 and 16 are oversubscribed on 4 CPUs (tiny L <= 10 runs, seconds)",
+  "1": {
+   "cpus": [
+    6
+   ],
+   "harness_cpu": 6,
+   "sibling_cpus": [
+    14
+   ],
+   "check_siblings": true,
+   "shield": "off",
+   "shield_keep_free": []
+  },
+  "4": {
+   "cpus": [
+    6,
+    7,
+    14,
+    15
+   ],
+   "harness_cpu": 6,
+   "sibling_cpus": [],
+   "check_siblings": false,
+   "shield": "off",
+   "shield_keep_free": []
+  },
+  "8": {
+   "cpus": [
+    6,
+    7,
+    14,
+    15
+   ],
+   "harness_cpu": 6,
+   "sibling_cpus": [],
+   "check_siblings": false,
+   "shield": "off",
+   "shield_keep_free": []
+  },
+  "16": {
+   "cpus": [
+    6,
+    7,
+    14,
+    15
+   ],
+   "harness_cpu": 6,
+   "sibling_cpus": [],
+   "check_siblings": false,
+   "shield": "off",
+   "shield_keep_free": []
+  }
+ },
+ "workdir": "${BENCH_SCRATCH}/b3u1-r4",
+ "results_root": "${BENCH_WORK}/b3r4/results/dev",
+ "marker_file": "${BENCH_WORK}/b3r4/MEASUREMENT_ACTIVE",
+ "workdir_dry": "${BENCH_SCRATCH}/dry",
+ "results_root_dry": "${BENCH_WORK}/b4r4u1/results/dryrun",
+ "marker_file_dry": "${BENCH_WORK}/b4r4u1/MEASUREMENT_ACTIVE.dry",
+ "mem_kill_gib": 20.0,
+ "mem_floor_gib": 3.0,
+ "driver_mem_limit_gib": 32.0,
+ "acceptance": {
+  "preemption_per_s": 20.0,
+  "note": "round-1 baseline (internal review, not published): involuntary context switches on the benchmark CPU were rare in round 1 and the round-1 threshold of 1/s fired on every run, with negligible time cost. Rounds 2 and later flag only > 20/s. The measured rate is recorded in every result.json (machine.preemption_per_s)."
+ },
+ "rerun_policy": {
+  "mode": "spread_sets",
+  "max_sets": 2,
+  "spread_rel": 0.1,
+  "hard_flags": [
+   "noisy:sibling_busy",
+   "noisy:foreign_busy",
+   "gate_warn",
+   "thread_check_end_failed"
+  ],
+  "note": "round-3 policy: per (S, N) block group the largest between-process spread (max-min)/median over the plateau levels per arm, or any run with a hard flag; the SET of the three arms (adjacent, reversed order of the last round) of at most 2 groups is rerun once (round 99, own gates). The decision is ALWAYS logged (rerun_check). noisy:swap_activity / throttle / preemption never trigger a rerun."
+ },
+ "retry_failed": 1,
+ "disk": {
+  "results_free_min_gib": 5.0,
+  "results_path": "${BENCH_WORK}/b3r4"
+ }
+}

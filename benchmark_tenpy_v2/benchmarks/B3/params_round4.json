@@ -1,0 +1,234 @@
+{
+ "schema": "b3-params/1",
+ "plan": "B3.r4U1 (stage 1, single core) and B6.r4U1T (stage 2, threads); BENCH_PLAN_round4_U1.md, owner decisions 1-12 approved 2026-12-04",
+ "note": "Single source of truth for problem, engine options and sweep schedule of round 4 (U(1) finite DMRG: tenpy v1.1.1 `v1u`, tenpy v2 abelian `v2a`, tenpy v2 fusion tree `v2f`, v2 arms matched = F1 + F2). Model, engine, schedule, warm-up miniature, components and G1 cases are IDENTICAL to params_round3.json (rounds 1-3); differences: (1) `model.conserve = 'Sz'` and `arms` (U(1) selected per arm, plan section 1); (2) ladders: 16 .. 1024 for BOTH S (decision 3; with U(1) a S = 1 D = 1024 sweep is affordable); `stage2` = N threads on S = 1/2 only (decision 7); (3) gates: G2u / EQ / GT bands (plan section 4: chi per bond hard, matvec counts over the MEASURED sweeps <= 5 % hard (r4-13c; 3 % in the plan, widened after the Phase D calibration, not published), work proxy <= 1 % soft / <= 5 % hard, energies soft 1e-10 / hard 5e-7), sector-content and work-proxy definitions; (4) G4 tolerance 1e-10 (exact by symmetry). `degeneracy_tol = None` (decision 5): D stays fixed, which sector keeps the last states may differ (gated by the work proxy). Copied verbatim into every result.json. Do not edit for a campaign; a change is a new file + new campaign.",
+ "model": {
+  "L": 40,
+  "S_values": [
+   0.5,
+   1.0
+  ],
+  "couplings": {
+   "Jx": 1.0,
+   "Jy": 1.0,
+   "Jz": 1.0,
+   "hx": 0.0,
+   "hy": 0.0,
+   "hz": 0.0,
+   "D": 0.0,
+   "E": 0.0,
+   "muJ": 0.0
+  },
+  "bc_MPS": "finite",
+  "initial_state": "neel",
+  "conserve": "Sz",
+  "sector_charge": "2*Sz",
+  "sector_total": 0
+ },
+ "engine": {
+  "mixer": false,
+  "combine": false,
+  "diag_method": "lanczos",
+  "lanczos_params": {
+   "N_min": 3,
+   "N_max": 3,
+   "N_cache": 3,
+   "E_tol": 1e-30,
+   "P_tol": 1e-30,
+   "reortho": false
+  },
+  "trunc_params": {
+   "chi_min": null,
+   "degeneracy_tol": null,
+   "svd_min": 1e-300,
+   "trunc_cut": 0.0
+  },
+  "chi_list_reactivates_mixer": false,
+  "N_sweeps_check": 1
+ },
+ "schedule": {
+  "n_warm_first": 3,
+  "n_warm": 1,
+  "n_meas": 3,
+  "comment": "level 1 = 3 warm (ramp from the Neel product state) + 3 measured sweeps; every later level 1 warm + 3 measured; chi_list keys are the cumulative sweep index where a level starts"
+ },
+ "ladders": {
+  "common": {
+   "0.5": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "1.0": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+   ]
+  },
+  "stage2": {
+   "0.5": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+   ]
+  },
+  "smoke": {
+   "0.5": [
+    16,
+    32,
+    64,
+    128,
+    256
+   ],
+   "1.0": [
+    16,
+    32,
+    64,
+    128,
+    256
+   ]
+  }
+ },
+ "warmup_miniature": {
+  "L": 10,
+  "chi_list": {
+   "0": 8,
+   "2": 16
+  },
+  "n_sweeps": 4
+ },
+ "components": {
+  "matvec_reps": 5,
+  "center_i0": "L//2-1",
+  "schmidt_bonds": [
+   10,
+   20,
+   30
+  ]
+ },
+ "g1": {
+  "cases": [
+   {
+    "S": 0.5,
+    "L": 10,
+    "D": 32
+   },
+   {
+    "S": 1.0,
+    "L": 6,
+    "D": 27
+   }
+  ],
+  "n_sweeps": 30,
+  "tol_v1_v2_rel": 1e-12,
+  "tol_ed_abs": 1e-09
+ },
+ "g4": {
+  "Sz_tot_abs": 1e-10,
+  "note": "G4 passes iff the EXACT total charge of the MPS is [0] at every level; |<Sz_tot>| <= Sz_tot_abs is only a recorded flag (stale Schmidt values after truncation)"
+ },
+ "dry": {
+  "L": 10,
+  "ladders": {
+   "0.5": [
+    8,
+    16
+   ],
+   "1.0": [
+    8,
+    16
+   ]
+  },
+  "warmup_miniature": {
+   "L": 6,
+   "chi_list": {
+    "0": 4
+   },
+   "n_sweeps": 2
+  },
+  "schedule": {
+   "n_warm_first": 2,
+   "n_warm": 1,
+   "n_meas": 2
+  },
+  "components": {
+   "matvec_reps": 2,
+   "schmidt_bonds": [
+    3,
+    5,
+    7
+   ]
+  }
+ },
+ "arms": {
+  "v1u": {
+   "label": "tenpy v1.1.1 conserve='Sz' (np_conserved, sort_charge=True default)",
+   "conserve": "Sz"
+  },
+  "v2a": {
+   "label": "tenpy v2 conserve='Sz' symmetry_backend='abelian' block_backend='numpy', matched F1+F2",
+   "conserve": "Sz",
+   "symmetry_backend": "abelian",
+   "block_backend": "numpy",
+   "resolved_backend_class": "AbelianBackend"
+  },
+  "v2f": {
+   "label": "tenpy v2 conserve='Sz' symmetry_backend='fusion_tree' block_backend='numpy', matched F1+F2",
+   "conserve": "Sz",
+   "symmetry_backend": "fusion_tree",
+   "block_backend": "numpy",
+   "resolved_backend_class": "FusionTreeBackend"
+  }
+ },
+ "g2u": {
+  "E_soft_rel": 1e-10,
+  "E_hard_rel": 5e-07,
+  "matvec_soft_rel": 0.03,
+  "matvec_hard_rel": 0.05,
+  "work_soft_rel": 0.01,
+  "work_hard_rel": 0.05,
+  "chi_fullspace_soft_rel": 0.01
+ },
+ "eq": {
+  "E_soft_rel": 1e-10,
+  "E_hard_rel": 5e-07,
+  "matvec_soft_rel": 0.03,
+  "matvec_hard_rel": 0.05,
+  "work_soft_rel": 0.01,
+  "work_hard_rel": 0.05,
+  "chi_fullspace_soft_rel": 0.01
+ },
+ "gt": {
+  "E_soft_rel": 1e-10,
+  "E_hard_rel": 5e-07,
+  "matvec_soft_rel": 0.03,
+  "matvec_hard_rel": 0.05,
+  "work_soft_rel": 0.01,
+  "work_hard_rel": 0.05,
+  "chi_fullspace_soft_rel": 0.01
+ },
+ "work_proxy": {
+  "definition": "per update k (sites i0,i0+1) with left/right bond sector contents mL (bond i0), mR (bond i0+2) taken at the END of the sweep: blocks (qL,s0,s1,qR=qL+s0+s1) with qL in mL, qR in mR; matvec flops per block = 2 w mL mR (mL+mR) + 4 w^2 d mL mR (block-level form of chi^3 d^2 w + chi^2 d^3 w^2, same for all arms); svd flops = sum over intermediate charge c of 4 r c min(r,c) with r = sum_{qL+s0=c} mL, c = sum_{s1,qR=c+s1} mR; sweep proxy = sum_k n_matvec_k * matvec(i0_k) + svd(i0_k); level proxy = sum over the measured sweeps of the level",
+  "w": 5,
+  "svd_factor": 4,
+  "sector_convention": "bond sectors are the 2*Sz of the LEFT part, sign fixed per code by the initial Neel state (v2 legs are dual)"
+ },
+ "skip_cost_exponent": {
+  "v1u": 3,
+  "v2a": 3,
+  "v2f": 2,
+  "note": "driver time-budget skip check (r4-15): projected time of the next level = n_sweeps * t_prev * (D / D_prev)^exponent * 1.25 + 30 s; the Phase D calibration (not published) showed that v2f time per step grows much more weakly than D^3, so the plan's D^3 would skip D = 128 / 256 for v2f S = 1 at an unpredictable level"
+ }
+}

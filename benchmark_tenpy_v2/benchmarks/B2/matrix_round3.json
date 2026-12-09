@@ -1,0 +1,171 @@
+{
+ "schema": "b2nosym-matrix/3",
+ "note": "Run matrix of B2 round 3 (B2.r3Mirror: v1, v2m, v2mm interleaved; ladders to D=512 for both S). Order and timeouts: EXEC_PLAN_round3_mirror.md section 4. Executed strictly sequentially by harness/campaign.py. Within each S block the three codes run adjacently; across the 3 rounds each code takes each of the 3 block positions once per S (cyclic Latin square: S=1/2 orders O1,O2,O3 in rounds 1-3, S=1 orders O2,O3,O1) and the S blocks alternate their order (1/2 then 1, 1 then 1/2, 1/2 then 1).",
+ "preflight": [
+  {
+   "arm": "g1",
+   "code": "v1",
+   "S": 0.5,
+   "profile": "g1",
+   "L": 10,
+   "D": 32,
+   "n_sweeps": 30,
+   "timeout_s": 600
+  },
+  {
+   "arm": "g1",
+   "code": "v2m",
+   "S": 0.5,
+   "profile": "g1",
+   "L": 10,
+   "D": 32,
+   "n_sweeps": 30,
+   "timeout_s": 600
+  },
+  {
+   "arm": "g1",
+   "code": "v2mm",
+   "S": 0.5,
+   "profile": "g1",
+   "L": 10,
+   "D": 32,
+   "n_sweeps": 30,
+   "timeout_s": 600
+  },
+  {
+   "arm": "g1",
+   "code": "v1",
+   "S": 1.0,
+   "profile": "g1",
+   "L": 6,
+   "D": 27,
+   "n_sweeps": 30,
+   "timeout_s": 600
+  },
+  {
+   "arm": "g1",
+   "code": "v2m",
+   "S": 1.0,
+   "profile": "g1",
+   "L": 6,
+   "D": 27,
+   "n_sweeps": 30,
+   "timeout_s": 600
+  },
+  {
+   "arm": "g1",
+   "code": "v2mm",
+   "S": 1.0,
+   "profile": "g1",
+   "L": 6,
+   "D": 27,
+   "n_sweeps": 30,
+   "timeout_s": 600
+  }
+ ],
+ "rounds": [
+  [
+   [
+    "v1",
+    0.5
+   ],
+   [
+    "v2m",
+    0.5
+   ],
+   [
+    "v2mm",
+    0.5
+   ],
+   [
+    "v2m",
+    1.0
+   ],
+   [
+    "v2mm",
+    1.0
+   ],
+   [
+    "v1",
+    1.0
+   ]
+  ],
+  [
+   [
+    "v2mm",
+    1.0
+   ],
+   [
+    "v1",
+    1.0
+   ],
+   [
+    "v2m",
+    1.0
+   ],
+   [
+    "v2m",
+    0.5
+   ],
+   [
+    "v2mm",
+    0.5
+   ],
+   [
+    "v1",
+    0.5
+   ]
+  ],
+  [
+   [
+    "v2mm",
+    0.5
+   ],
+   [
+    "v1",
+    0.5
+   ],
+   [
+    "v2m",
+    0.5
+   ],
+   [
+    "v1",
+    1.0
+   ],
+   [
+    "v2m",
+    1.0
+   ],
+   [
+    "v2mm",
+    1.0
+   ]
+  ]
+ ],
+ "ladder": "common",
+ "common_timeout_s": {
+  "v1": {
+   "0.5": 1800,
+   "1.0": 2700
+  },
+  "v2m": {
+   "0.5": 1800,
+   "1.0": 2700
+  },
+  "v2mm": {
+   "0.5": 1800,
+   "1.0": 2700
+  }
+ },
+ "extra": [],
+ "reruns": {
+  "max_sets": 2
+ },
+ "dry": {
+  "rounds": 1,
+  "timeout_s": 180,
+  "profile": "dry",
+  "rerun_force_pairs": 1
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "schema": "b2nosym-config/1",
+ "note": "Code locations, envs and process environment of round 2 (B2.r2M, tenpy v1 vs tenpy v2-matched). Same pin, envs, process env, CPUs and memory limits as round1_config.json; values must match pins/PIN-20261201-1.md; campaign.py checks the git SHAs against the pin before the first run.",
+ "pin_id": "PIN-20261201-1",
+ "pin_file": "pins/PIN-20261201-1.md",
+ "plan": "B2.v2 + EXEC_PLAN_round1_optionA + EXEC_PLAN_round2_v2matched (B2.r2M)",
+ "guide": "GUIDE.v1",
+ "tier": "dev",
+ "codes": {
+  "v1": {
+   "python": "${BENCH_ENV_V1}/bin/python",
+   "env_id": "ENV-20261201-2",
+   "lock": "env/locks/ENV-20261201-2.linux-64.explicit.txt",
+   "v2path": []
+  },
+  "v2": {
+   "python": "${BENCH_ENV_V2}/bin/python",
+   "env_id": "ENV-20261201-1",
+   "lock": "env/locks/ENV-20261201-1.linux-64.explicit.txt",
+   "v2path": [
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/site",
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab"
+   ],
+   "git_checks": {
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab": "ff9e6c998fab48ffccca5faacd3429d9eb833eaa",
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/src": "022e8da3c213bf541683447450a4e944fb69dde4"
+   }
+  },
+  "v2m": {
+   "python": "${BENCH_ENV_V2}/bin/python",
+   "env_id": "ENV-20261201-1",
+   "lock": "env/locks/ENV-20261201-1.linux-64.explicit.txt",
+   "v2path": [
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/site",
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab"
+   ],
+   "git_checks": {
+    "${BENCH_WORK}/campaign/tenpy-v2-ff9e6c998fab": "ff9e6c998fab48ffccca5faacd3429d9eb833eaa",
+    "${BENCH_WORK}/campaign/lasyten-022e8da3c213/src": "022e8da3c213bf541683447450a4e944fb69dde4"
+   },
+   "arm": "v2-matched",
+   "v2_adaptations": [
+    "F1:explicit_order_v1",
+    "F2:float64_mpo"
+   ]
+  }
+ },
+ "lasyten_config": "env/v2/lasytenconfig.yaml",
+ "process_env": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_DYNAMIC": "FALSE",
+  "NUMBA_NUM_THREADS": "1",
+  "TENPY_OPTIMIZE": "1",
+  "PYTHONHASHSEED": "0",
+  "PYTHONNOUSERSITE": "1",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "LANG": "C.UTF-8",
+  "PATH": "/usr/bin:/bin"
+ },
+ "bench_cpu": 3,
+ "sibling_cpu": 11,
+ "harness_cpu": 0,
+ "workdir": "${BENCH_SCRATCH}/b2nosym-r2",
+ "results_root": "${BENCH_WORK}/b2r2/results/dev",
+ "mem_kill_gib": 20.0,
+ "mem_floor_gib": 3.0,
+ "driver_mem_limit_gib": 18.0,
+ "workdir_dry": "${BENCH_SCRATCH}/b2nosym-r2-dry",
+ "marker_file": "${BENCH_WORK}/b2r2/MEASUREMENT_ACTIVE",
+ "campaign_tag": "b2r2M",
+ "template": "campaigns/TEMPLATE_round2_v2matched.md",
+ "deviations": "campaigns/DEVIATIONS_round2_v2matched.md",
+ "acceptance": {
+  "preemption_per_s": 20.0,
+  "note": "round-1 baseline (internal review, not published): involuntary context switches on the benchmark CPU were rare in round 1 and the round-1 threshold of 1/s fired on every run, with negligible time cost. Rounds 2 and later flag only > 20/s. The measured rate is recorded in every result.json (machine.preemption_per_s)."
+ },
+ "rerun_policy": {
+  "mode": "spread_pairs",
+  "max_pairs": 2,
+  "spread_rel": 0.1,
+  "hard_flags": [
+   "noisy:sibling_busy",
+   "noisy:foreign_busy",
+   "gate_warn"
+  ],
+  "note": "after the 3 rounds: per S the largest between-process spread (max-min)/median over the plateau levels, or any run with a hard flag; the pair (v1 AND v2m, adjacent, reversed order) of at most 2 S values is rerun once (round 99) and gets its own G2. noisy:swap_activity / throttle / preemption never trigger a rerun."
+ },
+ "retry_failed": 1,
+ "disk": {
+  "results_free_min_gib": 5.0,
+  "results_path": "${BENCH_WORK}/b2r2"
+ }
+}

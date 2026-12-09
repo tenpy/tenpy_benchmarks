@@ -1,0 +1,167 @@
+{
+ "schema": "b2nosym-params/1",
+ "plan": "B2.r2M (EXEC_PLAN_round2_v2matched; params identical to B2.r1A except `ladders`, `g2` bands and this note)",
+ "note": "Single source of truth for problem, engine options and sweep schedule of round 2 (B2.r2M: tenpy v1 vs tenpy v2-matched). Identical to params_round1.json (B2.r1A) in model, engine, schedule, warm-up miniature, components, g1, g4 and dry; differences: (1) `ladders.common` is the full B2.v2 ladder for BOTH codes (S=1/2 16..1024, S=1 16..512; round 1 had a v1-only extension `v1ext`, here `v1ext` is kept identical to `common` and unused); (2) G2 energy bands widened to soft 1e-10 / hard 1e-7 relative (05-investigation, not published: v1 vs v2-matched differ at round-off level of the fixed k=3 Lanczos; deviation r2-4). Copied verbatim into every result.json. Do not edit for a campaign; a change is a new file + new campaign.",
+ "model": {
+  "L": 40,
+  "S_values": [
+   0.5,
+   1.0
+  ],
+  "couplings": {
+   "Jx": 1.0,
+   "Jy": 1.0,
+   "Jz": 1.0,
+   "hx": 0.0,
+   "hy": 0.0,
+   "hz": 0.0,
+   "D": 0.0,
+   "E": 0.0,
+   "muJ": 0.0
+  },
+  "bc_MPS": "finite",
+  "initial_state": "neel"
+ },
+ "engine": {
+  "mixer": false,
+  "combine": false,
+  "diag_method": "lanczos",
+  "lanczos_params": {
+   "N_min": 3,
+   "N_max": 3,
+   "N_cache": 3,
+   "E_tol": 1e-30,
+   "P_tol": 1e-30,
+   "reortho": false
+  },
+  "trunc_params": {
+   "chi_min": null,
+   "degeneracy_tol": null,
+   "svd_min": 1e-300,
+   "trunc_cut": 0.0
+  },
+  "chi_list_reactivates_mixer": false,
+  "N_sweeps_check": 1
+ },
+ "schedule": {
+  "n_warm_first": 3,
+  "n_warm": 1,
+  "n_meas": 3,
+  "comment": "level 1 = 3 warm (ramp from the Neel product state) + 3 measured sweeps; every later level 1 warm + 3 measured; chi_list keys are the cumulative sweep index where a level starts"
+ },
+ "ladders": {
+  "common": {
+   "0.5": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "1.0": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+   ]
+  },
+  "v1ext": {
+   "0.5": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "1.0": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+   ]
+  }
+ },
+ "warmup_miniature": {
+  "L": 10,
+  "chi_list": {
+   "0": 8,
+   "2": 16
+  },
+  "n_sweeps": 4
+ },
+ "components": {
+  "matvec_reps": 5,
+  "center_i0": "L//2-1",
+  "schmidt_bonds": [
+   10,
+   20,
+   30
+  ]
+ },
+ "g1": {
+  "cases": [
+   {
+    "S": 0.5,
+    "L": 10,
+    "D": 32
+   },
+   {
+    "S": 1.0,
+    "L": 6,
+    "D": 27
+   }
+  ],
+  "n_sweeps": 30,
+  "tol_v1_v2_rel": 1e-12,
+  "tol_ed_abs": 1e-09
+ },
+ "g2": {
+  "E_soft_rel": 1e-10,
+  "E_hard_rel": 1e-07,
+  "matvec_soft_rel": 0.01
+ },
+ "g4": {
+  "Sz_tot_abs": 1e-08
+ },
+ "dry": {
+  "L": 10,
+  "ladders": {
+   "0.5": [
+    8,
+    16
+   ],
+   "1.0": [
+    8,
+    16
+   ]
+  },
+  "warmup_miniature": {
+   "L": 6,
+   "chi_list": {
+    "0": 4
+   },
+   "n_sweeps": 2
+  },
+  "schedule": {
+   "n_warm_first": 2,
+   "n_warm": 1,
+   "n_meas": 2
+  },
+  "components": {
+   "matvec_reps": 2,
+   "schmidt_bonds": [
+    3,
+    5,
+    7
+   ]
+  }
+ }
+}
