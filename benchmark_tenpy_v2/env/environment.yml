@@ -1,0 +1,68 @@
+# env/environment.yml -- input for a RE-SOLVE of the benchmark env `tenpyv2bench` (written 2026-12-01 UTC, run `condaenv`).
+# The reproducible source is the explicit lock in env/locks/ (exact URLs + md5); this file is only the spec to re-solve from.
+# Solve/create with micromamba 2.10.0, always with: -p <prefix>, --no-rc, CONDA_OVERRIDE_CUDA=13.4 (see env/config.sh, create_env.sh).
+#
+# Why the pins:
+#  * pytorch=2.15.0=cuda134_mkl_py314*  -- pinned by BUILD STRING. Without a visible GPU (login host, CPU-only slurm job) a solver
+#    would otherwise pick a CPU or generic (no MKL) build. CUDA build + MKL build, never "generic".
+#  * cuda-version=13.4  -- CUDA 12.9 builds of pytorch 2.15 are unsolvable here: their libcudnn needs package cuda-arch whose
+#    builds require the virtual package __cuda_arch, which neither conda 24.11 nor micromamba 2.10 provide. The driver
+#    (620.70.10 on the gpu nodes) supports CUDA 13; A100/H100/H200 are supported by CUDA 13.
+#  * libblas/libcblas/liblapack/liblapacke *=*mkl  -- MKL everywhere (GUIDE R11), numpy/scipy then use MKL.
+#  * CUDA dev packages (cuda-nvcc, cudart-dev, cublas-dev, ...)  -- the CUDA libtorch's Caffe2Config calls find_package(CUDAToolkit
+#    REQUIRED); lasyten links the same libtorch as `import torch`, so building lasyten needs the toolkit even though lasyten's
+#    torch backend is plain C++ (no GPU needed to build).
+#  * hdf5=2.1 / h5py=3.16  -- temporary pin from tenpy's own environment.yml.
+#  * Not here on purpose: jupyter/ipython (GUIDE R6 deny-list), Julia (out of scope), the `pytorch`/`pytorch-cuda` channels (deprecated).
+channels:
+  - conda-forge
+dependencies:
+  # core
+  - python=3.14
+  - pytorch=2.15.0=cuda134_mkl_py314*
+  - cuda-version=13.4
+  - numpy>=2
+  - scipy
+  - pyyaml
+  - toml
+  - psutil
+  - threadpoolctl
+  - matplotlib-base
+  - sympy
+  - cython
+  - pip
+  # BLAS: MKL
+  - libblas=*=*mkl
+  - libcblas=*=*mkl
+  - liblapack=*=*mkl
+  - liblapacke=*=*mkl
+  - mkl
+  - mkl-devel
+  # I/O
+  - hdf5=2.1
+  - h5py=3.16
+  # test
+  - pytest
+  # lasyten build
+  - cmake
+  - ninja
+  - make
+  - cxx-compiler
+  - nanobind>=3.0
+  - eigen
+  - scikit-build-core
+  - setuptools>=68
+  - setuptools-scm
+  - doxygen
+  # CUDA dev (find_package(CUDAToolkit) of the CUDA libtorch)
+  - cuda-nvcc
+  - cuda-cudart-dev
+  - cuda-driver-dev
+  - cuda-nvrtc-dev
+  - cuda-nvtx-dev
+  - libcublas-dev
+  - libcurand-dev
+  - libcufft-dev
+  - libcusparse-dev
+  - libcusolver-dev
+  - libcufile-dev

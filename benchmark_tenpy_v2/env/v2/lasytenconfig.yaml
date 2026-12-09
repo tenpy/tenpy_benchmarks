@@ -1,0 +1,3 @@
+# lasyten config of benchmark B2 (plan B2.v2 section 4): defaults written out explicitly
+check_fusion: true
+default_block_backend: numpy

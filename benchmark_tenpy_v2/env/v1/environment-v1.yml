@@ -1,0 +1,46 @@
+# env/v1/environment-v1.yml -- spec for env `tenpyv1bench` (plan B2.v2 section 11.1, written 2026-12-01 UTC, run `b2plan-build`).
+# Every pin below is copied from the lock ENV-20261201-1 (env/locks/ENV-20261201-1.linux-64.explicit.txt) so that the numeric stack
+# (python, numpy, scipy, MKL, BLAS/LAPACK, OpenMP, libgcc/libstdcxx, tbb, h5py/hdf5, pyyaml, psutil, threadpoolctl, cython) is
+# build-identical to tenpyv2bench (R11 relaxed: two envs, identical builds, verified by env/v1/compare_envs.py).
+# Not here on purpose: pytorch, CUDA, lasyten build tools (v1 does not need them), jupyter. bottleneck is in tenpy v1's own
+# environment.yml (optional speed-up of v1, `extra` dependency).
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14.10=heae1dce_101_cp314
+  - numpy=2.5.5=py314hd3a7d6b_1
+  - scipy=1.18.1=py314hd3a7d6b_4
+  - mkl=2026.2.1=hd2095e1_11
+  - mkl-devel=2026.2.1=h9269721_11
+  - mkl-include=2026.2.1=ha29393d_11
+  - libblas=3.11.0=12_h5875eb1_mkl
+  - libcblas=3.11.0=12_hfef963f_mkl
+  - liblapack=3.11.0=12_h5e43f62_mkl
+  - llvm-openmp=23.1.6=h7148c6a_0
+  - _openmp_mutex=4.5=8_kmp_llvm
+  - libgcc=16.2.0=ha9f2e26_7
+  - libstdcxx=16.2.0=h934c35e_7
+  - tbb=2023.2.0=haa8c3ee_0
+  - h5py=3.16.0=nompi_py314hddf7a69_102
+  - hdf5=2.1.0=nompi_hc529623_111
+  - pyyaml=6.0.3=py314h93e9acf_4
+  - psutil=7.2.2=py314hfe1a184_4
+  - threadpoolctl=3.8.0=pyhc455866_0
+  - cython=3.3.2=py314he5485c0_0
+  - setuptools=84.2.1=pyhe730653_0
+  - pip=26.2.2=pyh145f28c_2
+  - pytest=9.2.0=pyhc364b38_1
+  - cxx-compiler=2.0.0=hdab9b82_1
+  # compiler activation packages (set CC/CXX/CFLAGS/CXXFLAGS/LDFLAGS = the conda flags, e.g. -march=nocona -mtune=haswell -O2). cxx-compiler alone
+  # installed only plain gcc/gxx without activation scripts (attempt 1 of B1 built with python's default flags, deviation D2 of the env build); pins from ENV-20261201-1.
+  - gcc=15.3.0=hc6a0c74_7
+  - gxx=15.3.0=hc6a0c74_7
+  - gcc_linux-64=15.3.0=h7df7c86_4
+  - gxx_linux-64=15.3.0=h64b5e61_4
+  - binutils_linux-64=2.46.1=bootstrap_h4852527_3
+  - binutils_impl_linux-64=2.46.1=bootstrap_h59bd682_3
+  - gcc_impl_linux-64=15.3.0=h6ad849d_7
+  - gxx_impl_linux-64=15.3.0=h90d9265_7
+  - sysroot_linux-64=2.39=hc4b9eeb_6
+  - kernel-headers_linux-64=6.12.0=he073ed8_6
+  - bottleneck=1.6.0=np2py314h56abb78_3
